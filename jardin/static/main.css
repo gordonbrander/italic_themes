@@ -1,0 +1,16 @@
+:root {
+    --space: 0.25rem;
+    --accent-color: oklch();
+    --background-color: var();
+    --foreground-color: var();
+    --text-color: var();
+}
+
+.page-layout {
+    --sidebar-width: calc(var(--space) * 80);
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+}
+
+.content {
+}
