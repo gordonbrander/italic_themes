@@ -6,15 +6,9 @@
     <title>
       {% block title %}{{ page.title }} | {{ site.title }}{% endblock title %}
     </title>
-    <link rel="stylesheet" href="{{ 'style.css' | relative_url }}" />
-    {{ page | metadata }}
+    {% block styles %}{% endblock styles %} {{ page | metadata }}
   </head>
   <body>
-    <header class="site-header">
-      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    </header>
-    <main>
-      {% block content %}{{ page.content | safe }}{% endblock content %}
-    </main>
+    {% block body %}{{ page.content | safe }}{% endblock body %}
   </body>
 </html>

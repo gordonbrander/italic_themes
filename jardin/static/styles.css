@@ -1,0 +1,106 @@
+:root {
+    --space: 0.25rem;
+    --accent-color: oklch(0.82 0.13 112.88);
+    --background-color: var();
+    --foreground-color: var();
+    --text-color: var(--foreground-color);
+    --body-line-height: calc(var(--space) * 7);
+    --body-font-size: calc(var(--body-line-height) / 1.5);
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+@keyframes fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in-slide {
+    from {
+        opacity: 0;
+        transform: translateY(calc(var(--u) * 3));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+::view-transition-old(root) {
+    animation: 200ms ease-in-out forwards fade-out;
+}
+
+::view-transition-new(root) {
+    animation: 500ms ease-in-out forwards fade-in-slide;
+}
+
+@layer reset {
+    :root {
+        scroll-behavior: smooth;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-box-trim: both;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: inherit;
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    a {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+    }
+}
+
+@layer theme {
+    :root {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        font-family: Georgia, sans-serif;
+        font-size: var(--body-font-size);
+        line-height: var(--body-line-height);
+    }
+}
+
+@layer layout {
+    .page-layout {
+        --sidebar-width: calc(var(--space) * 80);
+        display: grid;
+        grid-template-columns: var(--sidebar-width) 1fr;
+        grid-template-areas: "sidebar main";
+
+        .page-sidebar {
+            grid-area: sidebar;
+            padding: calc(var(--space) * 8);
+        }
+
+        .page-main {
+            grid-area: main;
+        }
+    }
+}
+
+@layer content {
+    .content {
+    }
+}

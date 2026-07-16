@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block styles %}
+<link rel="stylesheet" href="{{ 'styles.css' | relative_url }}" />
+{% endblock styles %} {% block body %}
+
+<div class="page-layout">
+  <main class="page-main">{% block main %} {% endblock main %}</main>
+  <aside class="page-sidebar">
+    <header class="site-header">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    </header>
+  </aside>
+</div>
+{% endblock body %}
