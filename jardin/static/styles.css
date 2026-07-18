@@ -6,6 +6,7 @@
         var(--accent-color-l) var(--accent-color-c) var(--accent-color-h)
     );
     --link-color: var(--accent-color);
+    --link-hover-color: oklch(from var(--link-color) calc(l * 0.9) c h);
     --background-color: oklch(1 0 0);
     --foreground-color: oklch(0.1 0 0);
     --sunken-1-color: oklch(
@@ -105,6 +106,10 @@
 
     a {
         color: var(--link-color);
+
+        &:hover {
+            color: var(--link-hover-color);
+        }
     }
 }
 
@@ -196,6 +201,15 @@
         }
 
         a {
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        .wikilink {
             border-radius: var(--radius-sm);
             font-weight: 600;
             color: var(--accent-color);
@@ -206,16 +220,6 @@
             &:hover {
                 background-color: oklch(from var(--accent-color) l c h / 0.15);
             }
-        }
-
-        .anchor {
-            display: none;
-        }
-
-        .wikilink {
-            color: var(--accent-color);
-            background-color: oklch(from var(--accent-color) l c h / 0.2);
-            border-radius: var(--radius-sm);
         }
     }
 }
